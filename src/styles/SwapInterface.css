@@ -1,0 +1,69 @@
+.swap-interface {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: calc(-1 * var(--space-sm)) 0;
+  z-index: 10;
+}
+
+.swap-interface__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--color-primary);
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.swap-interface__button:hover:not(.swap-interface__button--disabled) {
+  background: var(--color-primary-dark);
+  transform: scale(1.05) rotate(180deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.swap-interface__button:active:not(.swap-interface__button--disabled) {
+  transform: scale(0.95) rotate(180deg);
+}
+
+.swap-interface__button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--color-surface);
+}
+
+.swap-interface__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.swap-interface__button:hover:not(.swap-interface__button--disabled) .swap-interface__icon {
+  transform: rotate(180deg);
+}
+
+/* Ripple effect */
+.swap-interface__button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.swap-interface__button:active:not(.swap-interface__button--disabled)::before {
+  width: 100%;
+  height: 100%;
+}

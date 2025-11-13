@@ -1,0 +1,112 @@
+.amount-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.amount-input__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.amount-input__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.amount-input__usd-value {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.amount-input__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.amount-input__container:focus-within:not(.amount-input__container--disabled) {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.amount-input__container--error {
+  border-color: var(--color-error);
+}
+
+.amount-input__container--disabled {
+  opacity: 0.6;
+  background: var(--color-bg-secondary);
+}
+
+.amount-input__field {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  padding: var(--space-md);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+}
+
+.amount-input__field::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.amount-input__field:disabled {
+  cursor: not-allowed;
+}
+
+.amount-input__currency {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 1px solid var(--color-border);
+}
+
+.amount-input__currency-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  padding: 2px;
+}
+
+.amount-input__currency-symbol {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  min-width: 3rem;
+}
+
+.amount-input__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.amount-input__error-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.amount-input__error-text {
+  font-weight: 500;
+}

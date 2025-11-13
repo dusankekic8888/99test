@@ -1,0 +1,88 @@
+.swap-button {
+  width: 100%;
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, var(--color-primary), #8b5cf6);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.swap-button:hover:not(.swap-button--disabled):not(.swap-button--loading) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--color-primary-dark), #7c3aed);
+}
+
+.swap-button:active:not(.swap-button--disabled):not(.swap-button--loading) {
+  transform: translateY(0);
+}
+
+.swap-button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--color-surface);
+}
+
+.swap-button--loading {
+  cursor: not-allowed;
+}
+
+.swap-button__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+}
+
+.swap-button__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.swap-button__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 1s linear infinite;
+}
+
+/* Gradient overlay animation */
+.swap-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.swap-button:hover:not(.swap-button--disabled):not(.swap-button--loading)::before {
+  left: 100%;
+}
+
+/* Loading pulse effect */
+.swap-button--loading {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
